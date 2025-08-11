@@ -1,0 +1,167 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background: url('mm2.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* Heading Styling */
+h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #fff;
+    font-weight: bold;
+    background: rgba(31, 34, 74, 0.5);
+    padding: 15px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Panel and Form Styling */
+.admin-panel, .login-form {
+    width: 100%;
+    max-width: 800px; /* Increased max-width for better spacing */
+    background: rgba(31, 34, 74, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(25px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    margin-bottom: 30px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+/* Input and Button Styling */
+input, button {
+    width: 100%;
+    padding: 14px;
+    margin: 20px 0;          
+    border: 2px solid rgba(31, 34, 74, 0.9);
+    border-radius: 50px;
+    font-size: 1.1rem;
+    color: #fff;
+    background-color: transparent;
+    height: 50px;
+    box-sizing: border-box;  
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+button {
+    background: #fff;
+    color: #333;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(31, 34, 74, 0.9);
+    transition: background 0.3s ease, transform 0.2s ease;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50px;
+    height: 50px;
+    margin-top: 20px;  
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.05); /* Add slight scale effect on hover */
+}
+
+input:focus {
+    border-color: rgba(255, 255, 255, 0.7);
+    outline: none;
+}
+
+body {
+    min-height: 120vh;
+    padding-bottom: 30px;
+}
+
+/* Table Styling */
+table {
+    width: 95%; /* Maximize width */
+    margin: 30px auto; /* Center the table horizontally */
+    border-collapse: collapse;
+    font-size: 1.1rem; /* Slightly larger font for readability */
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+table th, table td {
+    padding: 20px; /* Increased padding for better spacing */
+    text-align: center;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+table th {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+table tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+table tr:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transition: background-color 0.3s;
+}
+
+/* Table Button Styling */
+table button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #ff4d4d; /* Delete button color */
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s ease;
+}
+
+table button.edit {
+    background-color: #4CAF50; /* Edit button color */
+}
+
+table button:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    transform: scale(1.1); /* Add slight scale effect on hover */
+}
+
+/* Scrollable Table Container */
+#driverTable, #eventTable, #busTable, #studentTable {
+    max-height: 600px; /* Ensure tables are scrollable if they grow too large */
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+}

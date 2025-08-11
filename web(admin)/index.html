@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Login Form -->
+  <div class="login-form" id="loginForm">
+    <h2>Admin Login</h2>
+    <form id="loginFormData" onsubmit="adminLogin(event)">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- Main Panel -->
+
+<div id="mainPanel" class="admin-panel" style="display: none;">
+  <h2>Management Panel</h2>
+  <button onclick="showAddBusForm()">Add Bus</button>
+  <button onclick="showAddEventForm()">Add Event</button>
+  <button onclick="showAddDriverForm()">Add Driver</button>
+  <button onclick="showEditForm()">View/Edit Records</button>
+</div>
+
+
+  <!-- Add Bus Section -->
+  <div id="addBusSection" class="admin-panel" style="display: none;">
+    <h3>Add Bus Details</h3>
+    <form id="busDetailsForm" action="bus.php" method="POST">
+      <input type="text" id="busName" placeholder="Bus Name" required name="busName">
+      <input type="text" id="busLine" placeholder="Bus Line" required name="busLine">
+      <input type="text" id="busPoint" placeholder="Bus Point" required name="busPoint">
+      <input type="text" id="driverName" placeholder="Driver Name" required name="driverName">
+      <input type="text" id="driverNumber" placeholder="Driver Number" required name="driverNumber">
+      <input type="number" id="seatsAvailable" placeholder="Number of Seats" required name="seatsAvailable">
+      <input type="number" id="busPrice" placeholder="Price" required name="busPrice">
+      <button type="submit">Save</button>
+    </form>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Add Event Section -->
+  <div id="addEventSection" class="admin-panel" style="display: none;">
+    <h3>Add Event Details</h3>
+    <form id="eventDetailsForm" action="event.php" method="POST">
+      <input type="text" name="eventID" placeholder="Event ID" required />
+      <input type="text" name="eventName" placeholder="Event Name" required />
+      <input type="text" name="programOfEvent" placeholder="Program of Event" required />
+      <input type="text" name="tripDate" placeholder="Trip Date" required />
+      <input type="text" name="locat" placeholder="Location" required />
+      <input type="number" name="seatsAvailable" placeholder="Seats Available" required />
+      <input type="number" name="eventPrice" placeholder="Event Price" required />
+      <button type="submit">Save</button>
+    </form>
+    <button onclick="goBack()">Back</button>
+  </div>
+  <!-- Add Driver Section -->
+<div id="addDriverSection" class="admin-panel" style="display: none;">
+  <h3>Add Driver Details</h3>
+  <form id="driverDetailsForm" action="driver.php" method="POST">
+    <input type="text" name="name" placeholder="Driver Name" required />
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="text" name="phone" placeholder="Phone" required />
+    <input type="text" name="vehicle_type" placeholder="Vehicle Type" required />
+    <input type="text" name="vehicle_plate" placeholder="Vehicle Plate" required />
+    <input type="number" name="rating" placeholder="Initial Rating" value="0" readonly />
+    <input type="number" name="total_ratings" placeholder="Total Ratings" value="0" readonly />
+    <input type="password" name="password" placeholder="Password" required />
+    <button type="submit">Save</button>
+  </form>
+  <button onclick="goBack()">Back</button>
+</div>
+
+
+  <!-- Edit Form -->
+  <div id="editForm" class="admin-panel" style="display: none;">
+    <h2>View/Edit Records</h2>
+    <button onclick="showEditBusForm()">View/Edit Buses</button>
+    <button onclick="showEditStudentForm()">View/Edit Students</button>
+    <button onclick="showEditEventForm()">View/Edit Events</button>
+    <button onclick="showEditDriverForm()">View/Edit Drivers</button>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Edit Bus Form -->
+  <div id="editBusForm" class="admin-panel" style="display: none;">
+    <h2>Bus List</h2>
+    <div id="busTable"></div>
+    <script>
+      function fetchBuses() {
+        fetch("fetch_buses.php")
+          .then((response) => response.text())
+          .then((data) => {
+            document.getElementById("busTable").innerHTML = data;
+          })
+          .catch((error) => {
+            console.error("Error fetching buses:", error);
+            alert("Failed to load buses. Check the console for details.");
+          });
+      }
+
+      function editBus(busLine) {
+        const newDriverName = prompt("Enter new driver name:");
+        const newSeatsAvailable = prompt("Enter new number of seats:");
+        const newBusPrice = prompt("Enter new bus price:");
+
+        if (newDriverName && newSeatsAvailable && newBusPrice) {
+          fetch("edit_bus.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `busLine=${busLine}&newDriverName=${newDriverName}&newSeatsAvailable=${newSeatsAvailable}&newBusPrice=${newBusPrice}`,
+          })
+            .then((response) => response.text())
+            .then((data) => {
+              alert(data);
+              fetchBuses(); // Refresh the table
+            })
+            .catch((error) => {
+              console.error("Error editing bus:", error);
+              alert("Failed to edit the bus. Check the console for details.");
+            });
+        }
+      }
+
+      function deleteBus(busLine) {
+        if (confirm("Are you sure you want to delete this bus?")) {
+          fetch("delete_bus.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `busLine=${busLine}`,
+          })
+            .then((response) => response.text())
+            .then((data) => {
+              alert(data);
+              fetchBuses(); // Refresh the bus list
+            })
+            .catch((error) => {
+              console.error("Error deleting bus:", error);
+              alert("Failed to delete the bus. Check the console for details.");
+            });
+        }
+      }
+
+      fetchBuses();
+    </script>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Edit Student Form -->
+  <div id="editStudentForm" class="admin-panel" style="display: none;">
+    <h2>Student List</h2>
+    <div id="studentTable"></div>
+    <script>
+      function fetchStudents() {
+        fetch("fetch_students.php")
+          .then((response) => response.text())
+          .then((data) => {
+            document.getElementById("studentTable").innerHTML = data;
+          })
+          .catch((error) => {
+            console.error("Error fetching students:", error);
+            alert("Failed to load students. Check the console for details.");
+          });
+      }
+
+      function editStudent(studentID) {
+        const newName = prompt("Enter new name:");
+        const newYear = prompt("Enter new year:");
+
+        if (newName && newYear) {
+          fetch("edit_student.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `studentID=${studentID}&newName=${newName}&newYear=${newYear}`,
+          })
+            .then((response) => response.text())
+            .then((data) => {
+              alert(data);
+              fetchStudents(); // Refresh the table
+            })
+            .catch((error) => {
+              console.error("Error editing student:", error);
+              alert("Failed to edit the student. Check the console for details.");
+            });
+        }
+      }
+
+      function deleteStudent(studentID) {
+        if (confirm("Are you sure you want to delete this student?")) {
+          fetch("delete_student.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `studentID=${studentID}`,
+          })
+            .then((response) => response.text())
+            .then((data) => {
+              alert(data);
+              fetchStudents(); // Refresh the student list
+            })
+            .catch((error) => {
+              console.error("Error deleting student:", error);
+              alert("Failed to delete the student. Check the console for details.");
+            });
+        }
+      }
+
+      fetchStudents();
+    </script>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Edit Event Form -->
+  <div id="editEventForm" class="admin-panel" style="display: none;">
+    <h2>Event List</h2>
+    <div id="eventTable"></div>
+    <script>
+      function fetchEvents() {
+        fetch("fetch_events.php")
+          .then((response) => response.text())
+          .then((data) => {
+            document.getElementById("eventTable").innerHTML = data;
+          })
+          .catch((error) => {
+            console.error("Error fetching events:", error);
+            alert("Failed to load events. Check the console for details.");
+          });
+      }
+
+      function editEvent(eventID) {
+        const newEventName = prompt("Enter new event name:");
+        const newProgram = prompt("Enter new program:");
+        const newTripDate = prompt("Enter new trip date (YYYY-MM-DD):");
+        const newlocat = prompt("Enter new location:");
+        const newSeatsAvailable = prompt("Enter new number of seats:");
+        const newEventPrice = prompt("Enter new price:");
+
+        if (newEventName && newProgram && newTripDate && newlocat && newSeatsAvailable && newEventPrice) {
+          fetch("edit_event.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `eventID=${eventID}&newEventName=${newEventName}&newProgram=${newProgram}&newTripDate=${newTripDate}&newlocat=${newlocat}&newSeatsAvailable=${newSeatsAvailable}&newEventPrice=${newEventPrice}`,
+          })
+            .then((response) => response.text())
+            .then((data) => {
+              alert(data);
+              fetchEvents(); // Refresh the event list
+            })
+            .catch((error) => {
+              console.error("Error editing event:", error);
+              alert("Failed to edit the event. Check the console for details.");
+            });
+        }
+      }
+
+      function deleteEvent(eventID) {
+        if (confirm("Are you sure you want to delete this event?")) {
+          fetch("delete_event.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `eventID=${eventID}`,
+          })
+            .then((response) => response.text())
+            .then((data) => {
+              alert(data);
+              fetchEvents(); // Refresh the event list
+            })
+            .catch((error) => {
+              console.error("Error deleting event:", error);
+              alert("Failed to delete the event. Check the console for details.");
+            });
+        }
+      }
+
+      fetchEvents();
+    </script>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Edit Driver Form -->
+<div id="editDriverForm" class="admin-panel" style="display: none;">
+  <h2>Driver List</h2>
+  <div id="driverTable"></div>
+  <script>
+    // Fetch driver records and populate the table
+    function fetchDrivers() {
+      fetch("fetch_drivers.php")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("driverTable").innerHTML = data;
+        })
+        .catch((error) => {
+          console.error("Error fetching drivers:", error);
+          alert("Failed to load drivers. Check the console for details.");
+        });
+    }
+
+    // Edit a specific driver
+    function editDriver(driverID) {
+      const newName = prompt("Enter new name:");
+      const newPhone = prompt("Enter new phone:");
+      const newVehicleType = prompt("Enter new vehicle type:");
+      const newVehiclePlate = prompt("Enter new vehicle plate:");
+
+      if (newName && newPhone && newVehicleType && newVehiclePlate) {
+        fetch("edit_driver.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `driverID=${driverID}&newName=${newName}&newPhone=${newPhone}&newVehicleType=${newVehicleType}&newVehiclePlate=${newVehiclePlate}`,
+        })
+          .then((response) => response.text())
+          .then((data) => {
+            alert(data);
+            fetchDrivers(); // Refresh the driver list
+          })
+          .catch((error) => {
+            console.error("Error editing driver:", error);
+            alert("Failed to edit the driver. Check the console for details.");
+          });
+      }
+    }
+
+    // Delete a specific driver
+    function deleteDriver(driverID) {
+      if (confirm("Are you sure you want to delete this driver?")) {
+        fetch("delete_driver.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `driverID=${driverID}`,
+        })
+          .then((response) => response.text())
+          .then((data) => {
+            alert(data);
+            fetchDrivers(); // Refresh the driver list
+          })
+          .catch((error) => {
+            console.error("Error deleting driver:", error);
+            alert("Failed to delete the driver. Check the console for details.");
+          });
+      }
+    }
+
+    // Fetch drivers when the form is displayed
+    fetchDrivers();
+  </script>
+  <button onclick="goBack()">Back</button>
+</div>
+
+
+
+
+  <!-- scriptss -->
+  <script>
+    function adminLogin(event) {
+      event.preventDefault();
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("mainPanel").style.display = "block";
+    }
+
+    function showAddBusForm() {
+      document.getElementById("mainPanel").style.display = "none";
+      document.getElementById("addBusSection").style.display = "block";
+    }
+
+    function showAddEventForm() {
+      document.getElementById("mainPanel").style.display = "none";
+      document.getElementById("addEventSection").style.display = "block";
+    }
+
+    function showEditForm() {
+      document.getElementById("mainPanel").style.display = "none";
+      document.getElementById("editForm").style.display = "block";
+    }
+
+    function showEditBusForm() {
+      document.getElementById("editForm").style.display = "none";
+      document.getElementById("editBusForm").style.display = "block";
+    }
+
+    function showEditStudentForm() {
+      document.getElementById("editForm").style.display = "none";
+      document.getElementById("editStudentForm").style.display = "block";
+    }
+
+    function showEditEventForm() {
+      document.getElementById("editForm").style.display = "none";
+      document.getElementById("editEventForm").style.display = "block";
+    }
+
+   
+  
+      function showAddDriverForm() {
+        document.getElementById("mainPanel").style.display = "none";
+        document.getElementById("addDriverSection").style.display = "block";
+      }
+    
+      function goBack() {
+        document.getElementById("addBusSection").style.display = "none";
+        document.getElementById("addEventSection").style.display = "none";
+        document.getElementById("addDriverSection").style.display = "none";
+        document.getElementById("editForm").style.display = "none";
+        document.getElementById("editBusForm").style.display = "none";
+        document.getElementById("editStudentForm").style.display = "none";
+        document.getElementById("editDriverForm").style.display = "none";
+        document.getElementById("editEventForm").style.display = "none";
+        document.getElementById("mainPanel").style.display = "block";
+      }
+      function showEditDriverForm() {
+        document.getElementById("editForm").style.display = "none";
+        document.getElementById("editDriverForm").style.display = "block";
+      }
+      
+  </script>
+</body>
+</html>

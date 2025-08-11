@@ -1,0 +1,7 @@
+<Files "signup_api.php">
+    Allow from all
+</Files>
+
+# Enable PHP error reporting for debugging (optional)
+php_flag display_errors On
+php_value error_reporting 32767
